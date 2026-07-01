@@ -70,3 +70,18 @@ title('RS Coding Performance');
 grid on;
 
 disp('仿真结束');
+
+% ===== 对照实验：无RS编码 =====
+msg = randi([0 7],1,5);
+tx = msg;
+
+% 信道噪声
+rx = tx;
+rx(randi(length(rx))) = mod(rx(randi(length(rx))) + 1, 8);
+
+msg_hat = rx;
+
+errors_uncoded = sum(msg ~= msg_hat);
+
+disp(['未编码误码数: ', num2str(errors_uncoded)]);
+disp('=== 扩展实验准备完成 ===');
