@@ -71,17 +71,21 @@ grid on;
 
 disp('仿真结束');
 
-% ===== 对照实验：无RS编码 =====
-msg = randi([0 7],1,5);
-tx = msg;
+% ====== 拓展功能：有噪 vs 无噪对比 ======
 
-% 信道噪声
-rx = tx;
-rx(randi(length(rx))) = mod(rx(randi(length(rx))) + 1, 8);
+msg = randi([0 7], 1, 5);
+code = rs_encode(msg);
 
-msg_hat = rx;
+% 无噪情况
+rx1 = code;
+msg_hat1 = rs_decode(rx1);
+err1 = sum(msg ~= msg_hat1);
 
-errors_uncoded = sum(msg ~= msg_hat);
+% 加噪情况
+rx2 = code;
+rx2(randi(length(rx2))) = mod(rx2(randi(length(rx2))) + 1, 8);
+msg_hat2 = rs_decode(rx2);
+err2 = sum(msg ~= msg_hat2);
 
-disp(['未编码误码数: ', num2str(errors_uncoded)]);
-disp('=== 扩展实验准备完成 ===');
+disp(['无噪误码数: ', num2str(err1)]);
+disp(['有噪误码数: ', num2str(err2)]);
